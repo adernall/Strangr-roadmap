@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Strangr — Full PWA Roadmap v4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0F;--bg2:#111118;--bg3:#18181F;--bg4:#1E1E28;
+  --border:#2A2A38;--border2:#333345;
+  --text:#F0F0FA;--text2:#A0A0B8;--text3:#666680;
+  --accent:#7B61FF;--accent2:#A855F7;--accent3:#06D6A0;
+  --warn:#F59E0B;--danger:#EF4444;--info:#38BDF8;
+  --new:#F472B6;--inc:#818CF8;
+  --radius:10px;--radius-lg:14px;--radius-xl:20px;
+  --font:'DM Sans',sans-serif;--font-head:'Syne',sans-serif;--font-mono:'JetBrains Mono',monospace;
+}
+html{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+body{min-height:100vh;padding:0}
+
+/* ── LAYOUT ── */
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:1.5rem 0;position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.logo{padding:0 1.25rem 1.25rem;border-bottom:1px solid var(--border);margin-bottom:1rem}
+.logo-name{font-family:var(--font-head);font-size:20px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-sub{font-size:10px;color:var(--text3);font-family:var(--font-mono);margin-top:2px;letter-spacing:.5px}
+.nav-group-label{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text3);padding:.5rem 1.25rem .35rem;margin-top:.5rem}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:.55rem 1.25rem;border:none;background:transparent;color:var(--text2);font-family:var(--font);font-size:12.5px;cursor:pointer;text-align:left;transition:all .15s;border-radius:0;position:relative}
+.nav-btn:hover{background:var(--bg3);color:var(--text)}
+.nav-btn.on{background:var(--bg4);color:var(--text)}
+.nav-btn.on::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:3px;background:var(--accent);border-radius:0 3px 3px 0}
+.nav-btn .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.nav-btn .dur{font-size:10px;font-family:var(--font-mono);color:var(--text3);margin-left:auto}
+.nav-btn .pill{font-size:9px;padding:1px 5px;border-radius:6px;margin-left:auto;font-weight:500}
+
+/* ── MAIN ── */
+.main{padding:2rem 2.25rem;overflow-y:auto;max-height:100vh}
+.main::-webkit-scrollbar{width:6px}
+.main::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+.sec{display:none}.sec.on{display:block}
+
+/* ── PHASE HEADER ── */
+.ph{display:flex;align-items:flex-start;gap:14px;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.phase-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ph-title{font-family:var(--font-head);font-size:20px;font-weight:700;color:var(--text)}
+.ph-sub{font-size:13px;color:var(--text2);margin-top:4px}
+.ph-meta{font-size:11px;color:var(--text3);margin-top:4px;font-family:var(--font-mono)}
+
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
+
+/* ── TASK GROUP ── */
+.tg{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.125rem}
+.tg-label{font-size:9.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.tg-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.ti{display:flex;align-items:flex-start;gap:9px;padding:5.5px 0;border-bottom:1px solid var(--border);cursor:pointer;border-radius:6px;transition:background .1s}
+.ti:last-child{border-bottom:none;padding-bottom:0}
+.ti:hover{background:var(--bg3);margin:0 -5px;padding-left:5px;padding-right:5px}
+.chk{width:15px;height:15px;border-radius:3px;border:1px solid var(--border2);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.ti.done .chk{background:var(--accent);border-color:var(--accent)}
+.ti.done .chk::after{content:'✓';color:#fff;font-size:9px;font-weight:700}
+.ti.done .tx{text-decoration:line-through;color:var(--text3)}
+.tx{font-size:12.5px;color:var(--text2);line-height:1.45;flex:1}
+.tag{font-size:9.5px;padding:2px 6px;border-radius:6px;flex-shrink:0;font-weight:600;margin-top:1px;align-self:flex-start;font-family:var(--font-mono)}
+.t-m{background:#422006;color:#FDE68A}
+.t-c{background:#052E16;color:#86EFAC}
+.t-d{background:#3B0764;color:#E9D5FF}
+.t-o{background:#0C1445;color:#93C5FD}
+.t-t{background:#042f2e;color:#6EE7B7}
+.t-n{background:#4A0320;color:#FDA4AF}
+.t-i{background:#1E1B4B;color:#A5B4FC}
+.t-e{background:#2D1810;color:#FED7AA}
+.t-pwa{background:#0D2210;color:#4ADE80}
+
+/* ── INFO BOXES ── */
+.box{border-radius:var(--radius);padding:.75rem 1rem;margin-bottom:1.25rem;font-size:12.5px;line-height:1.6;border-left:3px solid}
+.box-b{background:#0C1A2E;border-color:var(--info);color:#93C5FD}
+.box-y{background:#1C1407;border-color:var(--warn);color:#FDE68A}
+.box-g{background:#0A1F13;border-color:var(--accent3);color:#6EE7B7}
+.box-r{background:#1F0A0A;border-color:var(--danger);color:#FCA5A5}
+.box-p{background:#13103A;border-color:var(--accent);color:#C4B5FD}
+.box-pk{background:#2A0A1F;border-color:var(--new);color:#FBCFE8}
+
+/* ── STAT CARDS ── */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.125rem}
+.stat-n{font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--text)}
+.stat-l{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* ── TIMELINE ── */
+.tl-item{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;cursor:pointer;transition:background .12s}
+.tl-item:hover{background:var(--bg3)}
+.tl-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.tl-name{font-size:13px;font-weight:500;color:var(--text);flex:1}
+.tl-sub{font-size:11px;color:var(--text3)}
+.tl-dur{font-size:10px;font-weight:500;padding:2px 8px;border-radius:8px;flex-shrink:0;font-family:var(--font-mono)}
+
+/* ── DB PILLS ── */
+.db-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem}
+.db-pill{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--border2);color:var(--text2);font-family:var(--font-mono);cursor:default}
+.db-pill.new{border-color:#4A0320;background:#2A0A14;color:#FDA4AF}
+.db-pill.mod{border-color:#422006;background:#1C1207;color:#FDE68A}
+
+/* ── STACK TABLE ── */
+.stk-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.5rem}
+.stk-row{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:.65rem 1rem;display:flex;justify-content:space-between;align-items:center}
+.stk-l{font-size:11px;color:var(--text3)}
+.stk-v{font-size:12px;font-weight:500;color:var(--text);text-align:right;font-family:var(--font-mono)}
+
+/* ── ASSET CARD ── */
+.asset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.asset-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem;cursor:pointer;transition:border-color .15s}
+.asset-card:hover{border-color:var(--border2)}
+.asset-card.done-card{border-color:var(--accent3);opacity:.6}
+.asset-icon{font-size:26px;margin-bottom:8px}
+.asset-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.asset-spec{font-size:11px;color:var(--text3);font-family:var(--font-mono)}
+.asset-tag{display:inline-block;font-size:9.5px;padding:2px 7px;border-radius:6px;margin-top:6px;font-weight:500}
+
+/* ── PROGRESS ── */
+.prog-wrap{margin-bottom:1.5rem}
+.prog-label{font-size:11px;color:var(--text3);display:flex;justify-content:space-between;margin-bottom:5px}
+.prog-bar{height:3px;background:var(--bg4);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s}
+
+/* ── SECTION DIVIDER ── */
+.sdiv{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);padding:.5rem 0 .35rem;border-bottom:1px solid var(--border);margin:1.25rem 0 1rem;font-family:var(--font-mono)}
+
+/* ── BADGE LEGEND ── */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.25rem}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text3)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:860px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .main{padding:1.25rem}
+  .stat-grid,.grid-3{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<nav class="sidebar">
+  <div class="logo">
+    <div class="logo-name">Strangr</div>
+    <div class="logo-sub">PWA Roadmap v4 · 2025</div>
+  </div>
+  <div id="nav-items"></div>
+</nav>
+
+<!-- ══════════════════════ MAIN CONTENT ══════════════════════ -->
+<main class="main">
+
+<!-- ════════ OVERVIEW ════════ -->
+<div id="s-overview" class="sec on">
+  <div class="ph">
+    <div class="phase-icon" style="background:#1A1030">📋</div>
+    <div>
+      <div class="ph-title">Strangr — Complete PWA Roadmap</div>
+      <div class="ph-sub">Social platform with Spaces, Events, Incognito Mode, IG Stories sharing</div>
+      <div class="ph-meta">Next.js 14 · Supabase · PWA · Vercel · 18 Phases · 400+ Tasks</div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="stat-n">18</div><div class="stat-l">Phases</div></div>
+    <div class="stat"><div class="stat-n">400+</div><div class="stat-l">Tasks</div></div>
+    <div class="stat"><div class="stat-n">30</div><div class="stat-l">DB Tables</div></div>
+    <div class="stat"><div class="stat-n">50+</div><div class="stat-l">Pages</div></div>
+    <div class="stat"><div class="stat-n">80+</div><div class="stat-l">Components</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">New Feature Sets</div></div>
+  </div>
+
+  <div class="sdiv">Tech Stack</div>
+  <div class="stk-grid">
+    <div class="stk-row"><span class="stk-l">Framework</span><span class="stk-v">Next.js 14 App Router</span></div>
+    <div class="stk-row"><span class="stk-l">Database + Auth</span><span class="stk-v">Supabase (PostgreSQL)</span></div>
+    <div class="stk-row"><span class="stk-l">Styling</span><span class="stk-v">CSS Modules</span></div>
+    <div class="stk-row"><span class="stk-l">PWA</span><span class="stk-v">next-pwa + Service Worker</span></div>
+    <div class="stk-row"><span class="stk-l">Realtime</span><span class="stk-v">Supabase Realtime</span></div>
+    <div class="stk-row"><span class="stk-l">Storage</span><span class="stk-v">Supabase Storage</span></div>
+    <div class="stk-row"><span class="stk-l">Deployment</span><span class="stk-v">Vercel</span></div>
+    <div class="stk-row"><span class="stk-l">Push Notifs</span><span class="stk-v">Web Push API</span></div>
+    <div class="stk-row"><span class="stk-l">IG Share</span><span class="stk-v">html2canvas + Share API</span></div>
+    <div class="stk-row"><span class="stk-l">Monitoring</span><span class="stk-v">Sentry + Vercel Analytics</span></div>
+  </div>
+
+  <div class="sdiv">All 30 Database Tables</div>
+  <div class="db-wrap">
+    <span class="db-pill">profiles</span><span class="db-pill mod">profiles +incognito cols</span>
+    <span class="db-pill">follows</span>
+    <span class="db-pill mod">spaces +is_global</span>
+    <span class="db-pill">space_members</span><span class="db-pill">space_requests</span>
+    <span class="db-pill">posts</span><span class="db-pill">post_likes</span><span class="db-pill">post_comments</span>
+    <span class="db-pill">conversations</span><span class="db-pill">messages</span><span class="db-pill">conversation_reads</span>
+    <span class="db-pill">notifications</span>
+    <span class="db-pill">reports</span><span class="db-pill">user_bans</span><span class="db-pill">blocks</span>
+    <span class="db-pill">moderation_logs</span><span class="db-pill">system_messages</span>
+    <span class="db-pill new">waitlist</span><span class="db-pill new">app_settings</span>
+    <span class="db-pill new">incognito_activity_log</span>
+    <span class="db-pill new">events</span>
+    <span class="db-pill new">event_invites</span>
+    <span class="db-pill new">event_participants</span>
+    <span class="db-pill new">event_posts</span>
+    <span class="db-pill new">event_polls</span>
+    <span class="db-pill new">event_poll_votes</span>
+    <span class="db-pill new">feed_sections</span>
+    <span class="db-pill new">feed_cards</span>
+  </div>
+
+  <div class="sdiv">Phase Timeline — click any to open</div>
+  <div id="tl-wrap"></div>
+
+  <div class="legend">
+    <span class="legend-item"><span class="tag t-m">Must</span> Critical</span>
+    <span class="legend-item"><span class="tag t-c">Code</span> Developer</span>
+    <span class="legend-item"><span class="tag t-d">Design</span> You / Designer</span>
+    <span class="legend-item"><span class="tag t-o">Tool</span> Account / Service</span>
+    <span class="legend-item"><span class="tag t-t">Test</span> Device Test</span>
+    <span class="legend-item"><span class="tag t-n">New</span> New Feature</span>
+    <span class="legend-item"><span class="tag t-i">Incognito</span> Incognito System</span>
+    <span class="legend-item"><span class="tag t-e">Event</span> Events System</span>
+    <span class="legend-item"><span class="tag t-pwa">PWA</span> PWA Specific</span>
+  </div>
+</div>
+
+<!-- ════════ ASSETS INVENTORY ════════ -->
+<div id="s-assets" class="sec">
+  <div class="ph">
+    <div class="phase-icon" style="background:#2D1B4E">🎨</div>
+    <div>
+      <div class="ph-title">Assets Inventory</div>
+      <div class="ph-sub">Every single design asset you need to create before or during development</div>
+      <div class="ph-meta">Click any card to mark as done</div>
+    </div>
+  </div>
+  <div class="box box-y">Create or source every item here before handing work to your developer. Missing assets mid-build are the #1 cause of delays.</div>
+
+  <div class="sdiv">Logo + Brand</div>
+  <div class="asset-grid" id="assets-logo"></div>
+
+  <div class="sdiv">Icons</div>
+  <div class="asset-grid" id="assets-icons"></div>
+
+  <div class="sdiv">Avatars + Profile Assets</div>
+  <div class="asset-grid" id="assets-avatars"></div>
+
+  <div class="sdiv">Space + Event Assets</div>
+  <div class="asset-grid" id="assets-spaces"></div>
+
+  <div class="sdiv">Instagram Stories Card Templates (4 Themes)</div>
+  <div class="asset-grid" id="assets-ig"></div>
+
+  <div class="sdiv">Illustrations (Empty States)</div>
+  <div class="asset-grid" id="assets-empty"></div>
+
+  <div class="sdiv">PWA + Play Store Assets</div>
+  <div class="asset-grid" id="assets-pwa"></div>
+
+  <div class="sdiv">Email Templates</div>
+  <div class="asset-grid" id="assets-email"></div>
+
+  <div class="sdiv">Admin + Feed Customization Cards</div>
+  <div class="asset-grid" id="assets-admin"></div>
+</div>
+
+<!-- ════════ PRE-PRODUCTION ════════ -->
+<div id="s-pre" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#1A1030">🧭</div><div><div class="ph-title">Pre-Production</div><div class="ph-sub">Everything before writing a single line of code — brand, design, architecture, accounts</div><div class="ph-meta">2–4 weeks · Complete fully before touching your editor</div></div></div>
+  <div class="box box-y">Skipping this is the most expensive mistake. Every hour here saves 3 hours of rebuilding later.</div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#7B61FF"></div>Brand Identity</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Confirm app name "Strangr" — check strangr.app domain availability</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Design logo — icon + wordmark (Figma or hire designer)</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Export logo in all required sizes (see Assets Inventory tab)</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Define brand color palette — primary, secondary, accent, error, surface for both light + dark mode</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Confirm typography — headings, body, code/mono fonts loaded via next/font</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create brand style guide (colors, fonts, spacing, tone of voice, do/don't)</span><span class="tag t-d">Design</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#06D6A0"></div>Figma UI Design</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create Figma account — design everything here first</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Design: landing page (for non-logged-in visitors)</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Design: login + signup + waitlist-blocked screens</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Design: home feed (bento grid, live events strip, global events section)</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Design: space page, event page, event live view</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Design: incognito mode states for all key screens</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Design: IG Stories share card — 4 themes at 1080×1920</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Design: admin dashboard (light theme) with beta + event + feed customization panels</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Design: dark mode for all screens</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Build Figma component library (buttons, cards, inputs, modals, event cards, feed cards)</span><span class="tag t-d">Design</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Accounts + Tools</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create GitHub account</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create Supabase account (supabase.com)</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create Vercel account (vercel.com)</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Set up Google Cloud Console — for Google Sign-In OAuth</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Buy domain (strangr.app) on Namecheap or Google Domains</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Install Node.js + VS Code + Prettier on your computer</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create Google Forms waitlist form (name, email, reason) — outside the app entirely</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Link Google Form to Google Sheet — your personal reference list</span><span class="tag t-o">Tool</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#EF4444"></div>Architecture Planning</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Draw all 30 database tables and relationships (Eraser.io)</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Map incognito dual-profile link structure and ban propagation rules</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Map event lifecycle: pre-made → invite → live → completed → public/private history</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">List every page and what data each page needs to load</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Plan all Supabase Storage buckets: avatars, banners, post-images, story-cards, event-banners</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Write RLS policy plan for all 30 tables</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Plan PWA manifest, icon sizes, service worker caching strategy</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Decide beta wave 1 size before any development starts</span><span class="tag t-n">New</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 0 ════════ -->
+<div id="s-p0" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#0C1A2E">0</div><div><div class="ph-title">Phase 0 — Bootstrap + PWA Setup</div><div class="ph-sub">Project scaffold, all 30 DB tables, PWA config, blank site deployed on Vercel</div><div class="ph-meta">4–6 days · Milestone: blank site loads on your domain, PWA installable</div></div></div>
+  <div class="box box-b">After this phase: your domain is live, database is structured, PWA is installable. Nothing works visually yet but zero infrastructure work needed later.</div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#38BDF8"></div>Project Creation</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Run: npx create-next-app@latest strangr --no-typescript --app</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Delete default Next.js template files and boilerplate</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create folder structure: /app /components /lib /styles /public /constants /hooks</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Push to GitHub: git init → commit → push</span><span class="tag t-c">Code</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#4ADE80"></div>PWA Configuration</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Install next-pwa: npm install next-pwa</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Configure next.config.js with PWA wrapper (workbox caching strategies)</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create /public/manifest.json: name, short_name, icons, theme_color, display: standalone, start_url</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Add all PWA icon sizes to /public/icons/ (72, 96, 128, 144, 152, 192, 384, 512px)</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Add manifest link + meta tags to root layout.js</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create custom service worker for offline fallback page</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Test: open site on Chrome Android → "Add to Home Screen" prompt appears</span><span class="tag t-t">Test</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#7B61FF"></div>Supabase + All Tables</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create Supabase project "strangr" — copy URL + anon key to .env.local</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">npm install @supabase/supabase-js @supabase/ssr</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create /lib/supabase.js (browser client) + /lib/supabase-server.js (server client)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create all 30 database tables in Supabase SQL Editor (profiles, spaces, posts, events, event_invites, event_participants, event_posts, event_polls, event_poll_votes, feed_sections, feed_cards, waitlist, app_settings, incognito_activity_log + all existing tables)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create 5 Storage buckets: avatars, banners, post-images, story-cards, event-banners (all public read)</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Insert single app_settings row: beta_mode_enabled = true</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Enable daily database backups in Supabase dashboard</span><span class="tag t-m">Must</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F472B6"></div>Design Tokens + Global CSS</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Set up globals.css with all CSS custom properties (colors, spacing, typography, radius, shadow)</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Define dark mode variables under [data-theme="dark"]</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Define incognito mode tint variables under [data-mode="incognito"]</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Load fonts via next/font — no layout shift</span><span class="tag t-c">Code</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#EF4444"></div>Google OAuth + Vercel Deploy</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Google Cloud: create project → enable Sign-In API → create OAuth credentials</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Add Supabase redirect URL to Google allowed URIs</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Paste Google credentials into Supabase → Auth → Providers → Google</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Connect GitHub repo to Vercel → import project</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Add all .env.local variables to Vercel environment settings</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Connect custom domain (strangr.app) to Vercel → verify DNS</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Confirm: site loads on domain, PWA installable, Supabase connection works</span><span class="tag t-t">Test</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 1 ════════ -->
+<div id="s-p1" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#0C1A2E">1</div><div><div class="ph-title">Phase 1 — Auth + Beta Gate + Incognito Profile Creation</div><div class="ph-sub">Login, signup, Google OAuth, beta email check, anonymous twin profile auto-generated</div><div class="ph-meta">1.5–2 weeks</div></div></div>
+  <div class="box box-p">Three things happen at signup: (1) beta check, (2) real profile created, (3) anonymous twin profile auto-generated. Every user exits signup with two linked profiles — they see none of this complexity.</div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F472B6"></div>Beta Gate Logic</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">On email enter at signup: fetch app_settings → beta_mode_enabled?</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">If beta ON: query waitlist WHERE email = entered email</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">If found → allow signup ✓ · If not found → show blocked screen ✗</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">If beta OFF → skip all checks, open signup</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Google OAuth also runs same beta email check before creating account</span><span class="tag t-n">New</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#818CF8"></div>Anonymous Twin Profile</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">After real profile created: generate unique username anonymous+4digits — check uniqueness in DB, loop if taken</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create anonymous profile row: is_anonymous=true, ghost avatar, no bio/banner, real_profile_id = real id</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Update real profile: anonymous_profile_id = anon profile id (bidirectional link)</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Done via Supabase trigger — user sees nothing, no extra steps</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Anonymous username is permanent — never changeable</span><span class="tag t-i">Incognito</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#38BDF8"></div>Pages to Build</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/login — email + password + Google Sign In button</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/signup — email + password + confirm + beta check</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/signup/blocked — "You're not on the beta list yet" with friendly copy</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/setup-profile — username, avatar upload, bio</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/reset-password — Supabase magic link flow</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/ landing page (for non-logged-in visitors)</span><span class="tag t-c">Code</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#06D6A0"></div>Auth Context + Session</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create /lib/AuthContext.js: user session, real profile, anon profile, active_profile_id, isIncognito flag</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Load BOTH profiles on login — stored in context for instant switching</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">active_profile_id persisted in localStorage — survives page refresh</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">On login: check profile exists → route to setup-profile or /feed</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Check user_bans on login — if banned show ban screen</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Middleware.js: protect all app routes — redirect unauthenticated users to /login</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Customize all Supabase email templates (confirmation, reset) with your logo</span><span class="tag t-d">Design</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 2 ════════ -->
+<div id="s-p2" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#0C1A2E">2</div><div><div class="ph-title">Phase 2 — UI Shell + Responsive Layout</div><div class="ph-sub">AppShell, sidebar, topbar, mobile bottom nav, all reusable components, incognito indicator</div><div class="ph-meta">1 week</div></div></div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#38BDF8"></div>Layout Components</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">AppShell — wraps all authenticated pages, includes sidebar + topbar + bottom nav</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">TopBar — logo + search + bell icon + profile avatar dropdown</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Sidebar — desktop only: Home, Spaces, Events, Messages, Profile, [+] Create</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">BottomNav — mobile only: 5 tabs with large + center button</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">QuickPost modal — create post from anywhere via + button</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">ProfileDropdown — avatar → My Profile, Dashboard, Switch to Incognito, Logout</span><span class="tag t-c">Code</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#818CF8"></div>Incognito UI Indicators</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">TopBar: ghost icon appears + subtle dark tint on header when isIncognito=true</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Profile avatar in nav: shows ghost avatar in incognito, real avatar otherwise</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Join Space + Create Space nav items: hidden when isIncognito=true</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">All user_id queries read from activeProfileId context — never hardcoded</span><span class="tag t-i">Incognito</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#06D6A0"></div>Reusable Components</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Button — primary, secondary, ghost, danger variants + loading state</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Input — styled, label, error, password toggle</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Avatar — circular, initials fallback, ghost fallback for anon, size variants</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Modal — overlay, close on click outside, keyboard ESC</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Toast — success/error/info, auto-dismiss, top-right position</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Skeleton — shimmer animation, card + list + text variants</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Badge/Tag — roles, categories, incognito indicator pill</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">EmptyState — illustration + title + subtitle + optional CTA</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">ConfirmDialog — destructive action confirmation</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Dropdown/Menu — keyboard navigable, click-outside close</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">EventCard — compact event preview card for feed strips</span><span class="tag t-e">Event</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Static Pages + Design</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/about, /privacy, /support — static content pages</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">TopBar: sticky, blurred backdrop on scroll (CSS backdrop-filter)</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Sidebar: active state highlight, hover state, icon-only collapse on tablet</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Mobile BottomNav: only visible ≤768px via CSS media query</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Install PWA prompt: custom banner when site is installable (add to home screen)</span><span class="tag t-pwa">PWA</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 3 ════════ -->
+<div id="s-p3" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#0A1F13">3</div><div><div class="ph-title">Phase 3 — Spaces System</div><div class="ph-sub">Communities — incognito inherits real profile's memberships, cannot join new spaces</div><div class="ph-meta">2 weeks</div></div></div>
+  <div class="box box-p">Global Spaces: admin can tag any space as "global" via the admin dashboard. Global spaces get surfaced in the Global Events section on the home feed.</div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#06D6A0"></div>Database</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">spaces table: id, name, slug, description, about, icon_url, banner_url, tags[], creator_id, member_count, post_count, is_private, is_featured, is_global, invite_token, guideline_name, guideline_content, created_at</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">space_members: space_id, user_id, role (owner/admin/member), joined_at</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">space_requests: id, space_id, user_id, status, requested_at</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Trigger: auto-increment/decrement member_count on space_members insert/delete</span><span class="tag t-c">Code</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#818CF8"></div>Incognito Space Rules</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Membership queries: when incognito → always use real_profile_id for space_members lookup</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Join Space button: completely hidden (not disabled) in incognito mode</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create Space: hidden in incognito mode</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Space settings: hidden in incognito even if real profile is owner/admin</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Anon profile never appears in space members list — ever</span><span class="tag t-i">Incognito</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#38BDF8"></div>Pages</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/spaces — discover: featured + global + trending + recent activity grid</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/spaces/create — multi-step form (name/slug → desc/tags → icon/banner → privacy)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/spaces/[slug] — posts grid + Events tab + Activity tab + right sidebar</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/spaces/[slug]/settings — owner/admin only</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/spaces/join/[token] — invite link handler</span><span class="tag t-c">Code</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Features + Design</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create / edit / delete space</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Join / leave / request to join (private) / accept or reject requests</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Generate invite link — shareable URL</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Promote / demote / remove members</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Banner image upload with crop (browser Crop API or react-image-crop)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Space tabs: Posts · Events · Activity (completed events) · Members</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Global space badge: shown on space card and page header</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Space guidelines modal with custom header image</span><span class="tag t-d">Design</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 4 ════════ -->
+<div id="s-p4" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#0A1F13">4</div><div><div class="ph-title">Phase 4 — Posts + Instagram Stories Share</div><div class="ph-sub">Create, like, comment, delete — posted as active profile — IG Stories image generation</div><div class="ph-meta">2 weeks</div></div></div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#06D6A0"></div>Database + Core Features</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">posts table: id, space_id, user_id, content, image_url, tags[], likes_count, comments_count, feed_score, is_draft, created_at</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">post_likes: post_id, user_id · post_comments: id, post_id, user_id, content, created_at</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Triggers: update likes_count + comments_count + recalculate feed_score</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create post: uses activeProfileId as user_id — real or anon transparently</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Save as draft (is_draft=true, only author sees it)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Like/unlike (optimistic), comment/delete comment, delete own post</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Image upload: compress to 80% quality before Supabase Storage upload</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Feed score formula: /lib/feedEngine.js</span><span class="tag t-c">Code</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#818CF8"></div>Incognito Posting</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create post shows "Posting as anonymous[xxxx]" label when incognito</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Space selector: only shows spaces where real profile is a member</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Anon posts display: ghost avatar + anonymous[xxxx] username — no real identity</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Anon profile can comment on any feed post + all posts in joined spaces</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">All incognito activity written to incognito_activity_log for admin auditing</span><span class="tag t-i">Incognito</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F472B6"></div>Instagram Stories Share</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Install html2canvas — captures a DOM element as canvas → PNG</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Build StoryCard component: 1080×1920 styled card — post content, username (real or anon), space name, Strangr watermark</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">4 StoryCard themes: dark gradient, light minimal, colorful, branded (design in Figma first)</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Long text truncated on card with "…read on Strangr" at bottom</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Share button → bottom sheet: "Share to Instagram Story" / "Download Image" / "Copy Link"</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/posts/[id]/share — StorySharePreviewPage: card preview + theme picker + share button</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">"Share to Instagram Story" → use Web Share API (navigator.share) with generated PNG file — Instagram picks it up as story background</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Fallback: if Web Share API not supported → download PNG directly</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">If in incognito: card shows "anonymous[xxxx]" not real name</span><span class="tag t-i">Incognito</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Pages + Design</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/spaces/[slug]/posts/create — create post form</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/posts/[postId] — full post + comments thread</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">PostCard: avatar (ghost if anon), username, space name, content, image, action bar</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Like button: heart animation on click</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">3-dot menu: Edit / Delete / Report / Share to Story</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Draft badge: orange pill top-right on draft cards</span><span class="tag t-d">Design</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 5 ════════ -->
+<div id="s-p5" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#2D1810">5</div><div><div class="ph-title">Phase 5 — Events System</div><div class="ph-sub">Create, manage, run and archive events inside spaces — polls, threads, memes, stats, sharing</div><div class="ph-meta">2.5–3 weeks · Most complex new feature</div></div></div>
+  <div class="box box-pk">Events are the beating heart of community engagement. Admin/moderators create them inside spaces. They can be pre-made (private invite-only), then go live, then be made public. Participation = posting threads, answering polls, and seeing live memes.</div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F472B6"></div>Database Tables</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">events: id, space_id, creator_id, title, description, banner_url, type (public/private), status (upcoming/live/completed), is_pinned, is_one_time, start_at, end_at, made_public_at, created_at</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">event_invites: id, event_id, user_id, invited_by, status (pending/accepted/declined), created_at</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">event_participants: id, event_id, user_id (real profile only), joined_at</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">event_posts: id, event_id, user_id, content, image_url, type (thread/meme), created_at</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">event_polls: id, event_id, creator_id, question, options[] (JSON), ends_at, created_at</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">event_poll_votes: poll_id, user_id, option_index, voted_at</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">RLS: private events readable only by participants + space admin/mods. Public events readable by all space members.</span><span class="tag t-e">Event</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Event Lifecycle</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Pre-made / Private event: admin creates event, sets start date, sends invites to space members via notification + inbox</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Invited users: accept/decline in notification. Accepted = added to event_participants.</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">When event goes live (start_at reached OR admin starts manually): status → live</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Participants can: post threads, answer polls, see memes posted by admin/mods</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">When event ends (end_at reached OR admin ends manually): status → completed</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Admin can then: "Make Public" → all space members can see the completed event in Activity tab</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Private events only ever visible to participants until explicitly made public</span><span class="tag t-e">Event</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#38BDF8"></div>Event Management (Admin/Mod)</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create event form: title, description, banner upload, public/private toggle, start/end datetime, pin toggle, one-time/recurring toggle</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Invite space members: search members, send invite → notification + system message</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create polls inside event: question + up to 6 options + optional end time</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Post memes inside event (images shown to all participants in realtime via Supabase realtime)</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">View event stats: participant count, thread count, poll response rates, most active members (admin/mod only)</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Share event stats as an interactive post in the space: auto-generates a styled post with key stat numbers</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Pin event: stays visible in space feed even after completion</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">One-time vs permanent: one-time events disappear from feed after completion (still in Activity tab)</span><span class="tag t-e">Event</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#06D6A0"></div>Event Pages</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/spaces/[slug]/events — all events for this space (upcoming, live, completed)</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/spaces/[slug]/events/create — event creation form (admin/mod only)</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/spaces/[slug]/events/[eventId] — event detail: live thread feed + polls + memes + participant list</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/spaces/[slug]/activity — Activity tab: all completed events archive (public ones visible to all members)</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/dashboard/activity — user's settings: all events they participated in, across all spaces</span><span class="tag t-e">Event</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#A855F7"></div>Event UI Design Details</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Event card: banner image, title, type badge (Public/Private/Live), participant count, start time countdown</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Live event page: realtime thread feed (like a chat but threaded), poll widget, meme gallery section</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Poll widget: options as large tappable cards, live % bars update in realtime after voting</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Meme gallery: scrollable image grid updated live as admin/mod posts memes</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Event status badges: LIVE (red pulse), UPCOMING (blue countdown), COMPLETED (gray)</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Invite notification: clear accept/decline buttons, event banner shown in notification</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Stats share post: auto-styled with numbers, % bars, participant count — looks designed not generic</span><span class="tag t-d">Design</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 6 ════════ -->
+<div id="s-p6" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#0A1F13">6</div><div><div class="ph-title">Phase 6 — Feed + Discovery + Feed Customization</div><div class="ph-sub">Home feed with live events strip, global events section, admin-customizable sections and cards</div><div class="ph-meta">1.5–2 weeks</div></div></div>
+  <div class="box box-pk">The home feed now has 3 major sections above the regular post grid: (1) Live Events Strip, (2) Global Events Section, (3) Customizable admin-built sections. Admin can add/remove/reorder sections and configure custom cards.</div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F472B6"></div>Database — Feed Customization</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">feed_sections: id, title, type (horizontal-scroll/vertical-expandable/locked), order, is_visible, created_by, created_at</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">feed_cards: id, section_id, card_type (announcement/featured-space/event/custom), title, description, banner_url, redirect_url, order, created_at</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">RLS: feed_sections + feed_cards readable by all users, writable only by admins</span><span class="tag t-n">New</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Live Events Strip (Section 1 on Feed)</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Top of home feed: horizontal scroll strip of LIVE or UPCOMING events from user's joined spaces</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Also shows events pinned by the user (user can pin any event in any joined space)</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Event strip card: banner, title, LIVE badge (red pulse), space name, participant count, "Join" CTA</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">If no live/upcoming events: strip is hidden (no empty state shown)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">User can pin events: heart/pin icon on event card → pinned events always show in this strip</span><span class="tag t-e">Event</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#38BDF8"></div>Global Events Section (Section 2 on Feed)</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Only shown when there is a LIVE or UPCOMING global event</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Global events = events from spaces marked is_global=true (set by admin)</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Section labeled "GLOBAL EVENT" with a distinct visual treatment (full-width banner card)</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Any logged-in user can participate in global events (not limited to space members)</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Multiple global events: shown as horizontal scroll within the section</span><span class="tag t-d">Design</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#06D6A0"></div>Admin Feed Customization (Section 3+)</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Admin creates/deletes/reorders feed sections from /admin/feed-builder page</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Section types: horizontal-scroll (cards side by side), vertical-expandable (accordion), locked (always visible)</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Admin creates cards inside each section: choose card type (announcement/featured-space/event/custom)</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Card customization: title, description, banner/image, redirect URL (where it links to when clicked)</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Show/hide individual sections: toggle visibility without deleting</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Drag-to-reorder sections and cards within sections</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Feed renders all visible sections from feed_sections table in order, above the main post bento grid</span><span class="tag t-n">New</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#818CF8"></div>Standard Feed Features</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Bento grid for posts: large/medium/small cards based on content length + has-image</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Tag filter bar: horizontal scroll, filter feed by tag</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Your spaces row: horizontal scroll of joined spaces (reads real profile even in incognito)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Following feed tab + Discover tab</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Infinite scroll pagination (Intersection Observer API)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">feedEngine.js: score formula + feedUtils.js: bento sizing logic</span><span class="tag t-c">Code</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 7 ════════ -->
+<div id="s-p7" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#1C1407">7</div><div><div class="ph-title">Phase 7 — Profiles + Following</div><div class="ph-sub">Real profile page, incognito profile page, follow system, rank badges, activity history</div><div class="ph-meta">1.5 weeks</div></div></div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Database</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">follows: follower_id, following_id, created_at</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">RLS: follows readable by all, users manage only their own</span><span class="tag t-c">Code</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#818CF8"></div>Incognito Profile Screen</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Own profile in incognito: ghost avatar, anonymous[xxxx] name, no bio/banner, no follower stats</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Shows only anon profile's posts/comments, no spaces tab, no drafts tab</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">"Switch to Real Profile" button prominent at top</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">"Switch to Incognito" bottom sheet on real profile: ghost icon + explanation + confirm</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Other user's anon profile (tapping anonymous[xxxx]): minimal view — just their anon posts</span><span class="tag t-i">Incognito</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#06D6A0"></div>Real Profile Features</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/profile/[username] — banner, avatar, bio, stats, tabs</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Tabs: Posts · Spaces · Activity (events participated) · Drafts (own only)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Activity tab on profile: list of events user participated in, across all spaces</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Follow / Unfollow with optimistic toggle</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Followers + Following — tappable to open modal list</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Message button → opens or creates DM</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Rank badge next to username</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Block user from 3-dot menu</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Private account: posts hidden if not following</span><span class="tag t-c">Code</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#EF4444"></div>Design Details</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Real profile: full-width banner, avatar overlapping banner edge</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Incognito profile: dark muted background, ghost avatar, minimal stripped layout</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Stats row: Posts · Followers · Following — all clickable</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Rank badge: colored shield icon with level name</span><span class="tag t-d">Design</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 8 ════════ -->
+<div id="s-p8" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#1C1407">8</div><div><div class="ph-title">Phase 8 — Inbox / Direct Messages</div><div class="ph-sub">Realtime DMs — real profile only, blocked in incognito, event invite messages</div><div class="ph-meta">1–2 weeks</div></div></div>
+  <div class="box box-p">DMs only available on real profile. In incognito, inbox tab shows "Switch to real profile" screen. Inbox also receives system messages (event invites, admin messages).</div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Database + Features</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">conversations, messages, conversation_reads tables (already created in Phase 0)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/inbox — 3-column layout: conversation list + chat thread + profile mini-card</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Realtime messages via Supabase channel subscription</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Send image in DM</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Date separators (Today, Yesterday, full date)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Unread badge count in sidebar and topbar</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Read receipts (if enabled in settings)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Conversation search within inbox</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Event invite messages in inbox: styled card with event banner + accept/decline buttons</span><span class="tag t-e">Event</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#818CF8"></div>Incognito Rules + Design</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Inbox in incognito: "Messaging uses your real identity — switch to continue" screen</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Message button on profiles: hidden in incognito mode</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Unread badge still shows real count even in incognito (so you see if someone messaged)</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">3-column desktop layout, single-column mobile (conversation list → tap → chat full screen)</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Chat bubbles: sent = primary, received = surface. Image messages: preview tap → full screen</span><span class="tag t-d">Design</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 9 ════════ -->
+<div id="s-p9" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#1C1407">9</div><div><div class="ph-title">Phase 9 — Notifications + Web Push</div><div class="ph-sub">Bell panel, event invites, likes, comments, follows, messages — realtime + web push</div><div class="ph-meta">1 week</div></div></div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Database + Triggers</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">notifications table: id, user_id, actor_id, type, post_id, comment_id, conversation_id, event_id, read, created_at</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Trigger: post liked → notify post owner (skip self)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Trigger: post commented → notify post owner</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Trigger: followed → notify followed user</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Trigger: message sent → notify recipient</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Trigger: event invite sent → notify invited user (creates notification + system_message)</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Trigger: event goes live → notify all participants</span><span class="tag t-e">Event</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#4ADE80"></div>Web Push Notifications (PWA)</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Register service worker for push notifications on first login</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Request Notification permission from user (ask after first meaningful action, not on load)</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Store push subscription in Supabase profiles (push_subscription JSON column)</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Supabase Edge Function: send web push when notification is created (using web-push npm library)</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Push for: new DM, event invite, event going live, like on your post (optional toggle in settings)</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Clicking push notification: opens app at the relevant content</span><span class="tag t-pwa">PWA</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#818CF8"></div>Bell Panel + Incognito</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Notifications dropdown: 380px wide, tabs: Unread / All, "Mark all read" button</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Realtime: new notifications appear without refresh (Supabase channel)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Tap notification → navigate to content + auto-mark read</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Event invite notification: accept/decline buttons directly in notification item</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Bell badge: sum of unread from BOTH real + anon profiles (never miss anything)</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">In incognito mode: shows anon profile's notifications. In real mode: real profile's.</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Row design: actor avatar + action text + time ago + content preview + blue left border if unread</span><span class="tag t-d">Design</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 10 ════════ -->
+<div id="s-p10" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#1F0A0A">10</div><div><div class="ph-title">Phase 10 — Settings + Privacy</div><div class="ph-sub">Dashboard, dark mode, block system, push notification preferences, activity settings</div><div class="ph-meta">1 week</div></div></div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#EF4444"></div>Database</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">blocks: blocker_id, blocked_id, created_at</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Add push_subscription JSON column to profiles table (for web push)</span><span class="tag t-pwa">PWA</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#818CF8"></div>Incognito Settings Interaction</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Settings only accessible from real profile — show "switch to real profile" message in incognito</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Block system: blocking = real-profile action, applies to both real and anon of blocker</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Delete account: deletes BOTH profiles + all content (real + anon)</span><span class="tag t-i">Incognito</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#06D6A0"></div>Features</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/dashboard — settings hub (Profile, Account, Privacy, Appearance, Notifications, Activity, Blocked Users)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/dashboard/activity — all events user participated in (combined across all spaces)</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Edit profile: name, bio, avatar upload, banner upload</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Change password</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Private account toggle, read receipts toggle</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Dark mode / light mode — CSS vars swap, persisted in localStorage</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Push notification preferences: toggle per event type (DMs, likes, events, follows)</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Block user + Blocked users list with unblock</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Delete account (type username to confirm — deletes both profiles)</span><span class="tag t-c">Code</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 11 ════════ -->
+<div id="s-p11" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#1F0A0A">11</div><div><div class="ph-title">Phase 11 — Reports + Auto-ban</div><div class="ph-sub">Anon reports secretly resolve to real account. Real account bans suspend both profiles simultaneously.</div><div class="ph-meta">1 week · Most critical backend safety logic</div></div></div>
+  <div class="box box-r">Anonymous posting cannot shield bad behavior. Every report on anon content resolves to the real account. The reporter never knows — but the system and admin always do.</div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#EF4444"></div>Report Pipeline (Incognito)</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Report on anon post: look up posts.user_id → anonymous_profile_id → real_profile_id</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Store resolved_real_profile_id on report row — all ban logic runs against real account</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Reporter sees nothing about resolution — just "report submitted"</span><span class="tag t-i">Incognito</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#818CF8"></div>Ban Propagation (Bidirectional)</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Real account banned: user_bans row sets also_bans_anonymous_id = anon profile id</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">On any login: check bans for BOTH real and anon profile IDs — either active = blocked</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Ban screen: "Your account has been suspended. This also affects your anonymous profile."</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Temp ban expires: BOTH profiles unblocked at same moment</span><span class="tag t-i">Incognito</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Auto-ban + UI</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">reports table: id, reporter_id, reported_id, post_id, comment_id, reason, description, status, resolved_real_profile_id, created_at</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">user_bans table: id, user_id, reason, type, expires_at, banned_by, also_bans_anonymous_id, created_at</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Edge Function: 3 confirmed reports in 7 days → 24h ban · 5 in 30d → 7d ban · 10 ever → flag</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Report button on posts, comments, profiles, event posts (3-dot → Report)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Reasons: Spam, Hate speech, Harassment, Misinformation, Inappropriate</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Ban screen: reason shown + countdown timer for temp ban</span><span class="tag t-d">Design</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 12 ════════ -->
+<div id="s-p12" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#1F0A0A">12</div><div><div class="ph-title">Phase 12 — Admin Dashboard</div><div class="ph-sub">Beta management, dual-profile visibility, event management, feed builder, full moderation</div><div class="ph-meta">2.5–3 weeks · Most complex phase</div></div></div>
+  <div class="box box-y">Admin dashboard is a web panel at a secret URL. Light theme, separate from the main app. Used only on desktop.</div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#EF4444"></div>Setup</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Route: /admin-[yoursecretword] — never share this URL</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Access check: profiles.role = 'admin' on every page — redirect all others</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Separate admin layout.js — light theme, admin sidebar</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">robots noindex on all admin pages</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Set your own account role = 'admin' directly in Supabase before launch</span><span class="tag t-m">Must</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F472B6"></div>Beta Management</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/admin/beta — beta ON/OFF toggle with current status banner</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Quick-approve input: type email → Approve → added to waitlist table instantly</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Bulk approve: paste comma-separated emails</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Approved emails table: email + date + Revoke button</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Stats: total approved / signed up / pending</span><span class="tag t-n">New</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#818CF8"></div>Dual-Profile Visibility</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/admin/users: every user row shows linked anonymous profile with expand toggle</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">View all anon posts/comments with "Posted by: anonymous[xxxx] → Real: [username]" label</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/admin/incognito-log — full audit trail of all incognito activity</span><span class="tag t-i">Incognito</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Ban action: "Ban real profile" with "Also ban anonymous profile" pre-checked checkbox</span><span class="tag t-i">Incognito</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Feed Builder (New)</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/admin/feed-builder — visual drag-and-drop feed customization panel</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create section: name it, choose type (horizontal-scroll / vertical-expandable / locked)</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Delete section (confirm dialog)</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Drag sections to reorder them in the feed</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Show/hide section toggle</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Inside each section: create card — choose card type, set title, description, banner image upload, redirect URL</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Drag cards to reorder within a section</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Live preview panel showing how the feed will look on desktop and mobile</span><span class="tag t-n">New</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Events Management (Admin)</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/admin/events — all events across all spaces, filter by status/space</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Tag any space as "global" — its events appear in Global Events section on feed</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">View event stats for any event (total participants, threads, poll votes)</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Delete or unpublish any event</span><span class="tag t-e">Event</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#06D6A0"></div>All Other Admin Pages</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/admin — home stats: users, spaces, posts, events, reports today, signups today</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/admin/spaces — all spaces, feature/unfeature, tag as global, delete</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/admin/posts — all posts (anon posts show real author), remove/restore</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/admin/comments — all comments, remove</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/admin/reports — all reports with resolved_real_profile shown, take action</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/admin/analytics — user growth, DAU, post volume, incognito %, event engagement charts</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">/admin/logs — every admin action recorded (audit trail)</span><span class="tag t-c">Code</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ PHASE 13 ════════ -->
+<div id="s-p13" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#0D2210">13</div><div><div class="ph-title">Phase 13 — PWA Polish + Performance</div><div class="ph-sub">Offline support, install prompts, drafts, loading states, error handling, SEO</div><div class="ph-meta">1.5 weeks</div></div></div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#4ADE80"></div>PWA Completeness</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Offline fallback page: /offline — shown when service worker detects no network</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Cache key static assets (CSS, JS, fonts, icons) with Workbox precaching</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Custom install prompt component: appears after 2+ page visits, "Install Strangr" banner</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">iOS Safari: add to home screen instructions (separate UI since Safari doesn't show native prompt)</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">App meta tags: apple-mobile-web-app-capable, apple-touch-icon, theme-color per mode</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Test: install on Android Chrome, test on iOS Safari, verify standalone mode</span><span class="tag t-t">Test</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F472B6"></div>Drafts Feature</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Save post as draft from create post screen (real or incognito mode)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Drafts tab on own profile — real drafts in real mode, anon drafts in incognito mode</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Publish draft + delete draft</span><span class="tag t-c">Code</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#38BDF8"></div>Loading + Error States</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Skeleton loaders on every feed, profile, space, event, inbox page</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Empty states on every section with illustrations</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Error boundary on every page (catch JS crashes gracefully)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">"No internet" state via service worker detection</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Custom 404 page with illustration</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Install Sentry for Next.js — error monitoring</span><span class="tag t-o">Tool</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Performance + SEO</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">next/image on all images (auto-optimize, WebP, lazy load)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Meta tags on all pages (title, description, OG image, twitter card)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">sitemap.xml + robots.txt (exclude /admin/* from robots)</span><span class="tag t-c">Code</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Lighthouse audit — target 90+ on PWA, Performance, Accessibility</span><span class="tag t-t">Test</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Core Web Vitals: LCP < 2.5s, CLS < 0.1, FID < 100ms</span><span class="tag t-t">Test</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#EF4444"></div>Cross-Browser + Device Testing</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Test full flow on Chrome Android (primary target)</span><span class="tag t-t">Test</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Test on Safari iOS (PWA quirks — no push notifications on iOS < 16.4)</span><span class="tag t-t">Test</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Test incognito switch, beta gate, ban propagation, IG Stories share</span><span class="tag t-t">Test</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Test all event flows: create → invite → live → polls → end → make public</span><span class="tag t-t">Test</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Test feed customization: admin creates section → appears on home feed</span><span class="tag t-t">Test</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Responsive check at 320px, 375px, 768px, 1024px, 1440px</span><span class="tag t-t">Test</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ POST-PRODUCTION ════════ -->
+<div id="s-post" class="sec">
+  <div class="ph"><div class="phase-icon" style="background:#131330">🚀</div><div><div class="ph-title">Post-Production</div><div class="ph-sub">Beta launch, grow, monitor, full public launch</div><div class="ph-meta">Ongoing — never truly ends</div></div></div>
+  <div class="box box-g">You've built and shipped the app. Now: get real users, listen to them hard, fix bugs fast, ship improvements every week.</div>
+  <div class="grid">
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#6366F1"></div>Beta Launch Checklist</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Full end-to-end test: approve → signup → space → post → like → event → incognito → IG share → report → ban check</span><span class="tag t-t">Test</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Supabase daily backups enabled</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create 3–5 seed spaces with posts and a completed event so app isn't empty</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Set your account as admin in Supabase dashboard</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Write Privacy Policy + Terms of Service (mention incognito + events)</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Approve first beta wave via /admin/beta page</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Build and announce global space + host first global event — makes the platform feel alive</span><span class="tag t-e">Event</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F472B6"></div>Marketing</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Publish waitlist landing page (Carrd, Google Sites, or Framer — free)</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Record 3 min demo video: real profile → incognito switch → post anonymously → join event → share to IG story</span><span class="tag t-d">Design</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Post on X/Twitter, Reddit (r/webapps, r/SideProject), Product Hunt, Indie Hackers, LinkedIn</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Create @strangr_app social accounts</span><span class="tag t-m">Must</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#06D6A0"></div>Analytics + Monitoring</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Add PostHog (free) — track: signup, post_created, event_joined, incognito_switch, story_shared, section_click (feed customization)</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Vercel Analytics: already built in — enable it</span><span class="tag t-o">Tool</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Weekly review ritual: every Monday — analytics + Sentry + user feedback</span><span class="tag t-m">Must</span></div>
+    </div>
+    <div class="tg"><div class="tg-label"><div class="tg-dot" style="background:#F59E0B"></div>Beta → Public + Growth</div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Collect feedback from every beta user personally</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Fix top 3 bugs before expanding</span><span class="tag t-m">Must</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">When stable: /admin/beta → toggle OFF → open signup to everyone</span><span class="tag t-n">New</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Host a global event for launch day — drives first-day engagement and sign-ups</span><span class="tag t-e">Event</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">PWA "install" campaign: "install Strangr for the best experience" banner for mobile users</span><span class="tag t-pwa">PWA</span></div>
+      <div class="ti" onclick="tog(this)"><div class="chk"></div><span class="tx">Ship at least one user-requested feature per month</span><span class="tag t-m">Must</span></div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+// ─── DATA ───
+const PHASES = [
+  {id:'overview',label:'📋 Overview',group:''},
+  {id:'assets',label:'🎨 Assets Inventory',group:''},
+  {id:'pre',label:'🧭 Pre-Production',group:'Pre-Prod',dot:'#7B61FF',dur:'2–4 wks'},
+  {id:'p0',label:'Phase 0 · Bootstrap + PWA',group:'Production',dot:'#38BDF8',dur:'4–6 days'},
+  {id:'p1',label:'Phase 1 · Auth + Beta + Incognito',group:'Production',dot:'#38BDF8',dur:'1.5–2 wks'},
+  {id:'p2',label:'Phase 2 · UI Shell',group:'Production',dot:'#60A5FA',dur:'1 wk'},
+  {id:'p3',label:'Phase 3 · Spaces',group:'Production',dot:'#06D6A0',dur:'2 wks'},
+  {id:'p4',label:'Phase 4 · Posts + IG Share',group:'Production',dot:'#06D6A0',dur:'2 wks'},
+  {id:'p5',label:'Phase 5 · Events System',group:'Production',dot:'#F472B6',dur:'2.5–3 wks'},
+  {id:'p6',label:'Phase 6 · Feed + Customization',group:'Production',dot:'#A855F7',dur:'1.5–2 wks'},
+  {id:'p7',label:'Phase 7 · Profiles',group:'Production',dot:'#F59E0B',dur:'1.5 wks'},
+  {id:'p8',label:'Phase 8 · Inbox',group:'Production',dot:'#F59E0B',dur:'1–2 wks'},
+  {id:'p9',label:'Phase 9 · Notifications + Push',group:'Production',dot:'#FB923C',dur:'1 wk'},
+  {id:'p10',label:'Phase 10 · Settings',group:'Production',dot:'#EF4444',dur:'1 wk'},
+  {id:'p11',label:'Phase 11 · Reports + Bans',group:'Production',dot:'#EF4444',dur:'1 wk'},
+  {id:'p12',label:'Phase 12 · Admin Dashboard',group:'Production',dot:'#F87171',dur:'2.5–3 wks'},
+  {id:'p13',label:'Phase 13 · PWA Polish',group:'Production',dot:'#4ADE80',dur:'1.5 wks'},
+  {id:'post',label:'🚀 Post-Production',group:'Post-Prod',dot:'#6366F1',dur:'Ongoing'},
+];
+
+// ─── BUILD NAV ───
+const nav = document.getElementById('nav-items');
+let lastGroup = '';
+PHASES.forEach((p,i) => {
+  if(p.group && p.group !== lastGroup){
+    const lbl = document.createElement('div');
+    lbl.className = 'nav-group-label';
+    lbl.textContent = p.group;
+    nav.appendChild(lbl);
+    lastGroup = p.group;
+  }
+  const btn = document.createElement('button');
+  btn.className = 'nav-btn' + (i===0?' on':'');
+  btn.dataset.id = p.id;
+  btn.innerHTML = p.dot
+    ? `<span class="dot" style="background:${p.dot}"></span><span style="flex:1">${p.label}</span>${p.dur?`<span class="dur">${p.dur}</span>`:''}`
+    : `<span style="flex:1">${p.label}</span>`;
+  btn.onclick = () => show(p.id);
+  nav.appendChild(btn);
+});
+
+// ─── BUILD TIMELINE ───
+const tl = document.getElementById('tl-wrap');
+if(tl) PHASES.filter(p=>p.dot).forEach(p=>{
+  const row = document.createElement('div');
+  row.className = 'tl-item';
+  row.innerHTML = `<div class="tl-dot" style="background:${p.dot}"></div><div style="flex:1"><div class="tl-name">${p.label}</div></div>${p.dur?`<div class="tl-dur" style="background:${p.dot}22;color:${p.dot}">${p.dur}</div>`:''}`;
+  row.onclick = ()=>show(p.id);
+  tl.appendChild(row);
+});
+
+// ─── BUILD ASSETS ───
+const ASSETS = {
+  'assets-logo': [
+    {icon:'⬜',name:'Logo Icon',spec:'PNG 128×128 · 512×512 · SVG',tag:'Brand'},
+    {icon:'📝',name:'Logo + Wordmark',spec:'SVG · PNG 2x',tag:'Brand'},
+    {icon:'⚫',name:'Dark bg version',spec:'White logo on dark',tag:'Brand'},
+    {icon:'⚪',name:'Light bg version',spec:'Dark logo on light',tag:'Brand'},
+    {icon:'✨',name:'Splash Animation',spec:'Lottie JSON · GIF fallback',tag:'Brand'},
+    {icon:'📋',name:'Brand Style Guide',spec:'Figma or PDF document',tag:'Brand'},
+  ],
+  'assets-icons': [
+    {icon:'🏠',name:'Nav Icons Set',spec:'Home, Spaces, Events, Inbox, Profile, Search, Bell, Plus',tag:'Icons'},
+    {icon:'❤️',name:'Post Action Icons',spec:'Heart, Comment, Share, Bookmark, More',tag:'Icons'},
+    {icon:'⚙️',name:'Settings Icons',spec:'Settings, Sun, Moon, Trash, Logout, ChevronRight',tag:'Icons'},
+    {icon:'🔒',name:'Status Icons',spec:'Check, X, Alert, Info, Shield, Lock, Eye, Ban',tag:'Icons'},
+    {icon:'📷',name:'Media Icons',spec:'Image, Upload, Camera, Crop, ZoomIn',tag:'Icons'},
+    {icon:'👻',name:'Incognito Icon',spec:'Ghost or EyeOff — all incognito UI',tag:'Icons'},
+    {icon:'📸',name:'Instagram Icon',spec:'Custom IG logo SVG for share button',tag:'Icons'},
+    {icon:'📅',name:'Event Icons',spec:'Calendar, Clock, Users, Live, Poll, Trophy',tag:'Icons'},
+    {icon:'🌍',name:'Global Space Icon',spec:'Globe icon for global space badge',tag:'Icons'},
+  ],
+  'assets-avatars': [
+    {icon:'🧑',name:'Default Avatar',spec:'Gray silhouette PNG 200×200',tag:'Avatar'},
+    {icon:'👻',name:'Ghost Avatar (Anon)',spec:'Ghost/mask icon PNG 200×200',tag:'Incognito'},
+    {icon:'🛡️',name:'Rank Badge — Bronze',spec:'SVG shield, colored #CD7F32',tag:'Rank'},
+    {icon:'🛡️',name:'Rank Badge — Silver',spec:'SVG shield, colored #C0C0C0',tag:'Rank'},
+    {icon:'🛡️',name:'Rank Badge — Gold',spec:'SVG shield, colored #FFD700',tag:'Rank'},
+    {icon:'🛡️',name:'Rank Badge — Platinum',spec:'SVG shield, colored #E5E4E2',tag:'Rank'},
+    {icon:'🛡️',name:'Rank Badge — Legend',spec:'SVG shield, animated gradient',tag:'Rank'},
+  ],
+  'assets-spaces': [
+    {icon:'🏔️',name:'Default Space Banner',spec:'Gradient/abstract 1200×300',tag:'Space'},
+    {icon:'⬡',name:'Default Space Icon',spec:'Abstract shape PNG 200×200',tag:'Space'},
+    {icon:'🌟',name:'Global Space Badge',spec:'Globe + glow SVG for global spaces',tag:'Space'},
+    {icon:'📣',name:'Featured Badge',spec:'Star/ribbon for featured spaces',tag:'Space'},
+    {icon:'📅',name:'Event Banner Placeholder',spec:'Gradient 1200×628',tag:'Event'},
+    {icon:'🔴',name:'LIVE Event Badge',spec:'Red pill with pulse animation',tag:'Event'},
+    {icon:'📊',name:'Stats Share Card',spec:'Styled card for sharing event stats',tag:'Event'},
+  ],
+  'assets-ig': [
+    {icon:'🌑',name:'IG Card: Dark Gradient',spec:'1080×1920 dark bg, post content overlay',tag:'IG Share'},
+    {icon:'⬜',name:'IG Card: Light Minimal',spec:'1080×1920 white, clean typography',tag:'IG Share'},
+    {icon:'🌈',name:'IG Card: Colorful',spec:'1080×1920 vibrant bg, bold text',tag:'IG Share'},
+    {icon:'🟣',name:'IG Card: Branded',spec:'1080×1920 Strangr purple, logo prominent',tag:'IG Share'},
+  ],
+  'assets-empty': [
+    {icon:'📭',name:'Empty — No Posts',spec:'Illustration SVG, 200px wide',tag:'Illustration'},
+    {icon:'💬',name:'Empty — No Messages',spec:'Illustration SVG',tag:'Illustration'},
+    {icon:'🔔',name:'Empty — No Notifications',spec:'Illustration SVG',tag:'Illustration'},
+    {icon:'🏘️',name:'Empty — No Spaces',spec:'Illustration SVG',tag:'Illustration'},
+    {icon:'📅',name:'Empty — No Events',spec:'Illustration SVG',tag:'Illustration'},
+    {icon:'❌',name:'404 Page Art',spec:'Illustration SVG for not found',tag:'Illustration'},
+    {icon:'📵',name:'Offline Page Art',spec:'Illustration SVG for no internet',tag:'Illustration'},
+  ],
+  'assets-pwa': [
+    {icon:'📱',name:'PWA Icons — Full Set',spec:'72, 96, 128, 144, 152, 192, 384, 512px PNG',tag:'PWA'},
+    {icon:'🍎',name:'Apple Touch Icon',spec:'180×180 PNG, no transparency',tag:'PWA'},
+    {icon:'🎨',name:'OG Image',spec:'1200×630 for social sharing previews',tag:'PWA'},
+    {icon:'🖼️',name:'Offline Page Image',spec:'Simple branded image for offline state',tag:'PWA'},
+    {icon:'🖼️',name:'Splash Screens',spec:'Various sizes for iOS/Android',tag:'PWA'},
+  ],
+  'assets-email': [
+    {icon:'✉️',name:'Email Header',spec:'600px wide, logo centered, brand colors',tag:'Email'},
+    {icon:'✅',name:'Confirm Email Template',spec:'Supabase template with your styling',tag:'Email'},
+    {icon:'🔑',name:'Password Reset Template',spec:'Supabase template with your styling',tag:'Email'},
+    {icon:'📣',name:'Event Invite Email (opt)',spec:'Styled event invite for big events',tag:'Email'},
+  ],
+  'assets-admin': [
+    {icon:'📊',name:'Admin Dashboard Logo',spec:'Smaller logo for admin light theme',tag:'Admin'},
+    {icon:'🃏',name:'Feed Card: Announcement',spec:'Designed template (title+desc+banner)',tag:'Feed'},
+    {icon:'🃏',name:'Feed Card: Featured Space',spec:'Space card style for feed sections',tag:'Feed'},
+    {icon:'🃏',name:'Feed Card: Event',spec:'Event card style for feed sections',tag:'Feed'},
+    {icon:'🃏',name:'Feed Card: Custom',spec:'Generic card for any custom content',tag:'Feed'},
+  ],
+};
+
+Object.entries(ASSETS).forEach(([id, items]) => {
+  const wrap = document.getElementById(id);
+  if(!wrap) return;
+  items.forEach(a => {
+    const card = document.createElement('div');
+    card.className = 'asset-card';
+    card.innerHTML = `<div class="asset-icon">${a.icon}</div><div class="asset-name">${a.name}</div><div class="asset-spec">${a.spec}</div><span class="asset-tag" style="background:var(--bg4);color:var(--text2)">${a.tag}</span>`;
+    card.onclick = () => card.classList.toggle('done-card');
+    wrap.appendChild(card);
+  });
+});
+
+// ─── SHOW SECTION ───
+function show(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b=>{b.classList.remove('on')});
+  const sec = document.getElementById('s-'+id);
+  if(sec) sec.classList.add('on');
+  const btn = document.querySelector(`.nav-btn[data-id="${id}"]`);
+  if(btn) btn.classList.add('on');
+  document.querySelector('.main').scrollTop = 0;
+}
+
+// ─── TASK TOGGLE ───
+function tog(el){ el.classList.toggle('done'); }
+</script>
+</body>
+</html>
